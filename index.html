@@ -1,422 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <title>249x Games Project</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" href="assets/css/fontawesome.css">
-    <link rel="stylesheet" href="assets/css/249xGames.css">
-    <link rel="stylesheet" href="assets/css/owl.css">
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
-<!--
-
-249xGames 589 249x Games Project
-
-https://249xGames.github.io/
-
--->
-  </head>
-
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Smart language detection: saved choice > browser language (ar/en) > Arabic default.
+       Runs before CSS paint to avoid wrong-direction flash. */
+    (function () {
+      var lang = "ar";
+      try {
+        var saved = localStorage.getItem("x249-lang");
+        if (saved === "ar" || saved === "en") {
+          lang = saved;
+        } else {
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          for (var i = 0; i < langs.length; i++) {
+            var code = String(langs[i] || "").toLowerCase().split("-")[0];
+            if (code === "ar") { lang = "ar"; break; }
+            if (code === "en") { lang = "en"; break; }
+          }
+        }
+      } catch (e) { /* keep Arabic default */ }
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      window.__x249Lang = lang;
+    })();
+  </script>
+  <title>249X Games | استوديو ألعاب تابع لـ SmartTeam</title>
+  <meta name="description" content="249X Games استوديو ألعاب تابع لـ SmartTeam يصمّم ألعابًا للجوال والكمبيوتر. ألعاب ذهنية وشطرنج وألعاب سرعة استجابة منشورة على Google Play، و3 ألعاب قيد التطوير أبرزها Astro Blast: Neon Shooter.">
+  <meta name="theme-color" content="#0e1622">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="249X Games">
+  <meta property="og:description" content="ألعاب جوال وكمبيوتر من تصميم 249X Games: ألغاز ذهنية، شطرنج، وألعاب ردود فعل منشورة على Google Play.">
+  <meta property="og:image" content="assets/images/games/astro-blast/banner-en.png">
+  <link rel="icon" href="assets/images/brand/logo-249x.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/studio.css">
+</head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
-  <!-- ***** Preloader Start ***** -->
-  <div id="js-preloader" class="js-preloader">
-    <div class="preloader-inner">
-      <span class="dot"></span>
-      <div class="dots">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-  </div>
-  <!-- ***** Preloader End ***** -->
+  <!-- ترويسة الموقع -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="249X Games">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/images/brand/logo-249x.svg" alt="" width="44" height="44">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name latin" dir="ltr">249<span class="brand-x">X</span> Games</span>
+          <span class="brand-sub" data-i18n="brand.sub">استوديو SmartTeam</span>
+        </span>
+      </a>
 
-  <!-- ***** Header Area Start ***** -->
-  <header class="header-area header-sticky">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <nav class="main-nav">
-                    <!-- ***** Logo Start ***** -->
-                    <a href="index.html" class="logo">
-                        <img src="assets/images/logo.png" alt="" style="width: 158px;">
-                    </a>
-                    <!-- ***** Logo End ***** -->
-                    <!-- ***** Menu Start ***** -->
-                    <ul class="nav">
-                      <li><a href="index.html" class="active">Home</a></li>
-                      <li><a href="shop.html">Our Shop</a></li>
-                      <li><a href="product-details.html">Product Details</a></li>
-                      <li><a href="contact.html">Contact Us</a></li>
-                      <li><a href="#">Sign In</a></li>
-                  </ul>   
-                    <a class='menu-trigger'>
-                        <span>Menu</span>
-                    </a>
-                    <!-- ***** Menu End ***** -->
-                </nav>
-            </div>
-        </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="فتح القائمة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="#games" data-i18n="nav.games">ألعابنا</a>
+        <a href="#featured" data-i18n="nav.featured">قيد التطوير</a>
+        <a href="#studio" data-i18n="nav.studio">الاستوديو</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language / تبديل اللغة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+          <span id="langToggleLabel">English</span>
+        </button>
+        <a class="btn btn-accent btn-sm" href="https://smart.sd" target="_blank" rel="noopener">SmartTeam
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
     </div>
   </header>
-  <!-- ***** Header Area End ***** -->
 
-  <div class="main-banner">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6 align-self-center">
-          <div class="caption header-text">
-            <h6>Welcome to lugx</h6>
-            <h2>BEST GAMING SITE EVER!</h2>
-            <p>249x Games Project is gaming websites.</p>
-            <div class="search-input">
-              <form id="search" action="#">
-                <input type="text" placeholder="Type Something" id='searchText' name="searchKeyword" onkeypress="handle" />
-                <button role="button">Search Now</button>
-              </form>
-            </div>
+  <main id="main">
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="hero-kicker" data-i18n="hero.kicker">استوديو ألعاب · جوال وكمبيوتر</p>
+          <h1 data-i18n-html="hero.title">نصنع ألعابًا<br>يليق بها <span class="accent-word">وقتك</span></h1>
+          <p class="hero-lead" data-i18n-html="hero.lead">‏249X Games استوديو تابع لـ <a href="https://smart.sd" target="_blank" rel="noopener">SmartTeam</a> يصمّم ألعابًا للجوال والكمبيوتر — من الألغاز الذهنية والشطرنج إلى شوتر فضائي بأسلوب النيون.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#games" data-i18n="hero.cta1">استكشف ألعابنا</a>
+            <a class="btn btn-ghost-light" href="#featured">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+              <span data-i18n="hero.cta2">شاهد</span> <span class="latin" dir="ltr">Astro Blast</span>
+            </a>
           </div>
+          <ul class="hero-stats">
+            <li><strong class="latin" dir="ltr">5</strong><span data-i18n="hero.stat1">ألعاب منشورة على Google Play</span></li>
+            <li><strong class="latin" dir="ltr">2</strong><span data-i18n="hero.stat2">منصّتان: الجوال والكمبيوتر</span></li>
+            <li><strong class="latin" dir="ltr">3</strong><span data-i18n="hero.stat3">ألعاب قيد التطوير الآن</span></li>
+          </ul>
         </div>
-        <div class="col-lg-4 offset-lg-2">
-          <div class="right-image">
-            <img src="assets/images/banner-image.jpg" alt="">
-            <span class="price">$22</span>
-            <span class="offer">-40%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="features">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-3 col-md-6">
-          <a href="#">
-            <div class="item">
-              <div class="image">
-                <img src="assets/images/featured-01.png" alt="" style="max-width: 44px;">
-              </div>
-              <h4>Free Storage</h4>
-            </div>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="#">
-            <div class="item">
-              <div class="image">
-                <img src="assets/images/featured-02.png" alt="" style="max-width: 44px;">
-              </div>
-              <h4>User More</h4>
-            </div>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="#">
-            <div class="item">
-              <div class="image">
-                <img src="assets/images/featured-03.png" alt="" style="max-width: 44px;">
-              </div>
-              <h4>Reply Ready</h4>
-            </div>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="#">
-            <div class="item">
-              <div class="image">
-                <img src="assets/images/featured-04.png" alt="" style="max-width: 44px;">
-              </div>
-              <h4>Easy Layout</h4>
-            </div>
+        <div class="hero-art reveal">
+          <a class="hero-poster" href="#featured" aria-label="Astro Blast: Neon Shooter">
+            <img src="assets/images/games/astro-blast/icon.png" alt="Astro Blast: Neon Shooter — أيقونة اللعبة الرسمية" width="512" height="512" fetchpriority="high" data-i18n-alt="hero.posterAlt">
+            <span class="poster-badge" data-i18n="poster.badge">قيد التطوير</span>
+            <span class="poster-title">
+              <span class="latin" dir="ltr">Astro Blast: Neon Shooter</span>
+              <small data-i18n="poster.sub">شوتر فضائي بأسلوب النيون</small>
+            </span>
+            <span class="poster-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            </span>
           </a>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="section trending">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6">
-          <div class="section-heading">
-            <h6>Trending</h6>
-            <h2>Trending Games</h2>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="main-button">
-            <a href="shop.html">View All</a>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/trending-01.jpg" alt=""></a>
-              <span class="price"><em>$28</em>$20</span>
-            </div>
-            <div class="down-content">
-              <span class="category">Action</span>
-              <h4>Assasin Creed</h4>
-              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/trending-02.jpg" alt=""></a>
-              <span class="price">$44</span>
-            </div>
-            <div class="down-content">
-              <span class="category">Action</span>
-              <h4>Assasin Creed</h4>
-              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/trending-03.jpg" alt=""></a>
-              <span class="price"><em>$64</em>$44</span>
-            </div>
-            <div class="down-content">
-              <span class="category">Action</span>
-              <h4>Assasin Creed</h4>
-              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/trending-04.jpg" alt=""></a>
-              <span class="price">$32</span>
-            </div>
-            <div class="down-content">
-              <span class="category">Action</span>
-              <h4>Assasin Creed</h4>
-              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-            </div>
-          </div>
-        </div>
+    <!-- شريط الأنواع -->
+    <div class="genre-strip" aria-label="Genres">
+      <div class="genre-track">
+        <span data-i18n="g1">ألعاب ذهنية</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g2">شطرنج وألغاز</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g3">شوتر فضائي</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g4">ردود فعل وسرعة</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g5">ألعاب جوال</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g6">ألعاب كمبيوتر</span><span aria-hidden="true">✦</span>
+        <span aria-hidden="true">✦</span><span data-i18n="g1">ألعاب ذهنية</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g2">شطرنج وألغاز</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g3">شوتر فضائي</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g4">ردود فعل وسرعة</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g5">ألعاب جوال</span><span aria-hidden="true">✦</span>
+        <span data-i18n="g6">ألعاب كمبيوتر</span><span aria-hidden="true">✦</span><span aria-hidden="true">✦</span>
       </div>
     </div>
-  </div>
 
-  <div class="section most-played">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-6">
-          <div class="section-heading">
-            <h6>TOP GAMES</h6>
-            <h2>Most Played</h2>
+    <!-- ألعاب قيد التطوير -->
+    <section class="section featured" id="featured">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="featured.title">المشروع القادم</h2>
+          <p data-i18n-html="featured.sub">ثلاثة ألعاب نعمل عليها الآن — وعلى رأسها <span class="latin" dir="ltr">Astro Blast: Neon Shooter</span> — شوتر فضائي سريع الإيقاع بأجواء النيون. شاهد أسلوب اللعب بنفسك:</p>
+        </div>
+
+        <div class="astro-banner reveal">
+          <img id="astroBanner" src="assets/images/games/astro-blast/banner-ar.png" alt="Astro Blast: Neon Shooter" width="1024" height="500" loading="lazy">
+          <img class="astro-banner-icon" src="assets/images/games/astro-blast/icon.png" alt="Astro Blast icon" width="512" height="512" loading="lazy">
+        </div>
+
+        <div class="featured-grid">
+          <div class="video-shell reveal">
+            <div class="video-facade" id="videoFacade" role="button" tabindex="0" aria-label="Play Astro Blast gameplay video on YouTube">
+              <img src="https://img.youtube.com/vi/46oMwMhx75Y/maxresdefault.jpg" alt="Astro Blast gameplay" width="1280" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/46oMwMhx75Y/hqdefault.jpg';">
+              <span class="video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+              </span>
+              <span class="video-label" data-i18n="astro.watchLabel">شاهد طريقة اللعب</span>
+            </div>
+          </div>
+
+          <div class="featured-copy reveal">
+            <span class="status-badge" data-i18n="astro.badge">قيد التطوير الآن</span>
+            <h3 class="latin" dir="ltr">Astro Blast: Neon Shooter</h3>
+            <p data-i18n="astro.desc">انفجر عبر أسراب النيون واصمد في الموجات: زعماء ملحميون، جولات يومية، ومركبة تقاتل في قلب حقل كويكبات مضيء. أول مشاريعنا الكبيرة القادمة إلى الجوال والكمبيوتر.</p>
+            <ul class="tag-list" aria-label="Astro Blast features">
+              <li data-i18n="astro.tag1">نجاة الموجات</li>
+              <li data-i18n="astro.tag2">زعماء ملحميون</li>
+              <li data-i18n="astro.tag3">جولات يومية</li>
+            </ul>
+            <a class="btn btn-dark" href="https://www.youtube.com/watch?v=46oMwMhx75Y" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+              <span data-i18n="astro.watch">افتح الفيديو على يوتيوب</span>
+            </a>
           </div>
         </div>
-        <div class="col-lg-6">
-          <div class="main-button">
-            <a href="shop.html">View All</a>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-01.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-02.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-03.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-04.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-05.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 col-sm-6">
-          <div class="item">
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/top-game-06.jpg" alt=""></a>
-            </div>
-            <div class="down-content">
-                <span class="category">Adventure</span>
-                <h4>Assasin Creed</h4>
-                <a href="product-details.html">Explore</a>
-            </div>
-          </div>
+
+        <div class="coming-grid reveal" aria-label="Coming soon">
+          <article class="coming-card">
+            <span class="coming-icon" aria-hidden="true"><img src="assets/images/brand/logo-249x.svg" alt="" width="44" height="44"></span>
+            <span class="status-badge" data-i18n="coming.badge">قيد التطوير</span>
+            <h3 data-i18n="coming.title">مشروع قادم</h3>
+            <p data-i18n="coming.desc">عنوان جديد نعمل عليه الآن خلف الكواليس — سنكشف عنه هنا فور اكتمال صورته النهائية.</p>
+          </article>
+          <article class="coming-card">
+            <span class="coming-icon" aria-hidden="true"><img src="assets/images/brand/logo-249x.svg" alt="" width="44" height="44"></span>
+            <span class="status-badge" data-i18n="coming.badge">قيد التطوير</span>
+            <h3 data-i18n="coming.title">مشروع قادم</h3>
+            <p data-i18n="coming.desc">عنوان جديد نعمل عليه الآن خلف الكواليس — سنكشف عنه هنا فور اكتمال صورته النهائية.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="section categories">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <div class="section-heading">
-            <h6>Categories</h6>
-            <h2>Top Categories</h2>
-          </div>
+    <!-- ألعاب منشورة -->
+    <section class="section games" id="games">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="games.title">ألعابنا المنشورة</h2>
+          <p data-i18n="games.sub">خمسة أعمال متاحة الآن على Google Play — حمّل ما يعجبك واستمتع.</p>
         </div>
-        <div class="col-lg col-sm-6 col-xs-12">
-          <div class="item">
-            <h4>Action</h4>
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/categories-01.jpg" alt=""></a>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter games">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">الكل</button>
+          <button type="button" class="filter-chip" data-filter="mind" aria-pressed="false" data-i18n="filter.mind">ألعاب ذهنية</button>
+          <button type="button" class="filter-chip" data-filter="chess" aria-pressed="false" data-i18n="filter.chess">شطرنج</button>
+          <button type="button" class="filter-chip" data-filter="reflex" aria-pressed="false" data-i18n="filter.reflex">ردود فعل وسرعة</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <!-- MathBrain -->
+          <article class="game-card reveal" data-category="mind">
+            <div class="game-thumb">
+              <img src="assets/images/games/store/mathbrain-shot1.jpg" alt="MathBrain gameplay" width="800" height="450" loading="lazy">
+              <span class="game-cat" data-i18n="cat.mathbrain">تعليم · ألعاب ذهنية</span>
             </div>
-          </div>
-        </div>
-        <div class="col-lg col-sm-6 col-xs-12">
-          <div class="item">
-            <h4>Action</h4>
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/categories-05.jpg" alt=""></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg col-sm-6 col-xs-12">
-          <div class="item">
-            <h4>Action</h4>
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/categories-03.jpg" alt=""></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg col-sm-6 col-xs-12">
-          <div class="item">
-            <h4>Action</h4>
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/categories-04.jpg" alt=""></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg col-sm-6 col-xs-12">
-          <div class="item">
-            <h4>Action</h4>
-            <div class="thumb">
-              <a href="product-details.html"><img src="assets/images/categories-05.jpg" alt=""></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="section cta">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-5">
-          <div class="shop">
-            <div class="row">
-              <div class="col-lg-12">
-                <div class="section-heading">
-                  <h6>Our Shop</h6>
-                  <h2>Go Pre-Order Buy & Get Best <em>Prices</em> For You!</h2>
-                </div>
-                <p>Lorem ipsum dolor consectetur adipiscing, sed do eiusmod tempor incididunt.</p>
-                <div class="main-button">
-                  <a href="shop.html">Shop Now</a>
-                </div>
+            <div class="game-body">
+              <div class="game-head">
+                <img class="game-icon" src="assets/images/games/store/mathbrain-icon.png" alt="MathBrain app icon" width="56" height="56" loading="lazy">
+                <h3><span data-i18n="game.mathbrain.title">MathBrain: تمارين الرياضيات</span> <span class="latin game-en" dir="ltr" data-i18n="game.mathbrain.en">MathBrain: Logic &amp; IQ Puzzles</span></h3>
+              </div>
+              <p data-i18n="game.mathbrain.desc">ألعاب رياضيات للجميع — درّب عقلك وحلّ الألغاز وأتقِن الحساب الذهني، من جداول الضرب إلى تحديات المنطق والذكاء ووضع المبارزة بين لاعبين.</p>
+              <div class="game-actions">
+                <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=sd.x249game.mathbrain" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .6.7 1 1.2.6l13-8.5c.5-.3.5-.9 0-1.2l-13-8.5C4.7 2.5 4 2.9 4 3.5Z" fill="currentColor"/></svg>
+                  Google Play
+                </a>
+                <a class="game-privacy" href="privacy/math.html" data-i18n="privacy">سياسة الخصوصية</a>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="col-lg-5 offset-lg-2 align-self-end">
-          <div class="subscribe">
-            <div class="row">
-              <div class="col-lg-12">
-                <div class="section-heading">
-                  <h6>NEWSLETTER</h6>
-                  <h2>Get Up To $100 Off Just Buy <em>Subscribe</em> Newsletter!</h2>
-                </div>
-                <div class="search-input">
-                  <form id="subscribe" action="#">
-                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Your email...">
-                    <button type="submit">Subscribe Now</button>
-                  </form>
-                </div>
+          </article>
+
+          <!-- XO DASH -->
+          <article class="game-card reveal" data-category="mind">
+            <div class="game-thumb">
+              <img src="assets/images/games/store/xo-dash-shot1.jpg" alt="XO DASH gameplay" width="800" height="450" loading="lazy">
+              <span class="game-cat" data-i18n="cat.xo">أركيد · ألعاب لوحات</span>
+            </div>
+            <div class="game-body">
+              <div class="game-head">
+                <img class="game-icon" src="assets/images/games/store/xo-dash-icon.png" alt="XO DASH app icon" width="56" height="56" loading="lazy">
+                <h3><span data-i18n="game.xo.title">XO DASH - تحدي الذكاء</span> <span class="latin game-en" dir="ltr" data-i18n="game.xo.en">XO DASH - Glow XO Game</span></h3>
+              </div>
+              <p data-i18n="game.xo.desc">تيك تاك تو بتصميم متوهج حديث: تحدَّ ذكاءً اصطناعيًا ذكيًا أو العب مع صديق على الجهاز نفسه، بشبكات 3×3 و4×4 و5×5 وأوضاع لعب متعددة عبر الإنترنت.</p>
+              <div class="game-actions">
+                <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=sd.x249game.tic" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .6.7 1 1.2.6l13-8.5c.5-.3.5-.9 0-1.2l-13-8.5C4.7 2.5 4 2.9 4 3.5Z" fill="currentColor"/></svg>
+                  Google Play
+                </a>
+                <a class="game-privacy" href="privacy/xo-dash.html" data-i18n="privacy">سياسة الخصوصية</a>
               </div>
             </div>
+          </article>
+
+          <!-- Chess Puzzles -->
+          <article class="game-card reveal" data-category="chess">
+            <div class="game-thumb">
+              <img src="assets/images/games/store/chess-puzzles-shot1.jpg" alt="Chess: Puzzles & Tactics gameplay" width="800" height="450" loading="lazy">
+              <span class="game-cat" data-i18n="cat.chess">شطرنج</span>
+            </div>
+            <div class="game-body">
+              <div class="game-head">
+                <img class="game-icon" src="assets/images/games/store/chess-puzzles-icon.png" alt="Chess Puzzles app icon" width="56" height="56" loading="lazy">
+                <h3><span data-i18n="game.chesspuzzles.title">الشطرنج: ألغاز وتكتيكات</span> <span class="latin game-en" dir="ltr" data-i18n="game.chesspuzzles.en">Chess: Puzzles &amp; Tactics</span></h3>
+              </div>
+              <p data-i18n="game.chesspuzzles.desc">أكثر من 1000 لغز وتحدي كش ماتك مستوحى من لحظات أساطير الشطرنج عبر التاريخ — درّب عقلك وارتقِ بمستواك من المبتدئ إلى المتقدم، دون اتصال بالإنترنت.</p>
+              <div class="game-actions">
+                <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=sd.smart.chesspuzzel" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .6.7 1 1.2.6l13-8.5c.5-.3.5-.9 0-1.2l-13-8.5C4.7 2.5 4 2.9 4 3.5Z" fill="currentColor"/></svg>
+                  Google Play
+                </a>
+                <a class="game-privacy" href="privacy/400chess.html" data-i18n="privacy">سياسة الخصوصية</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chess Master -->
+          <article class="game-card reveal" data-category="chess">
+            <div class="game-thumb">
+              <img src="assets/images/games/store/chess-master-shot1.jpg" alt="Chess Master gameplay" width="800" height="450" loading="lazy">
+              <span class="game-cat" data-i18n="cat.chess">شطرنج</span>
+            </div>
+            <div class="game-body">
+              <div class="game-head">
+                <img class="game-icon" src="assets/images/games/store/chess-master-icon.png" alt="Chess Master app icon" width="56" height="56" loading="lazy">
+                <h3><span data-i18n="game.chessmaster.title">الشطرنج الكلاسيكي</span> <span class="latin game-en" dir="ltr" data-i18n="game.chessmaster.en">Chess Master: Classic Board</span></h3>
+              </div>
+              <p data-i18n="game.chessmaster.desc">العب الشطرنج دون اتصال بالإنترنت: تحدَّ الكمبيوتر أو نافس صديقًا على الجهاز نفسه، بخريطة مستويات وثيمات رقعة متعددة وترتيب عالمي للمتصدرين.</p>
+              <div class="game-actions">
+                <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.detatech.chess" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .6.7 1 1.2.6l13-8.5c.5-.3.5-.9 0-1.2l-13-8.5C4.7 2.5 4 2.9 4 3.5Z" fill="currentColor"/></svg>
+                  Google Play
+                </a>
+                <a class="game-privacy" href="privacy/chess.html" data-i18n="privacy">سياسة الخصوصية</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PULSE -->
+          <article class="game-card reveal" data-category="reflex">
+            <div class="game-thumb">
+              <img src="assets/images/games/store/pulse-shot1.jpg" alt="PULSE gameplay" width="800" height="450" loading="lazy">
+              <span class="game-cat" data-i18n="cat.pulse">ردود فعل · أركيد</span>
+            </div>
+            <div class="game-body">
+              <div class="game-head">
+                <img class="game-icon" src="assets/images/games/store/pulse-icon.png" alt="PULSE app icon" width="56" height="56" loading="lazy">
+                <h3><span class="latin" dir="ltr">PULSE</span> <span data-i18n="game.pulse.title">- تحدي سرعة الاستجابة</span> <span class="latin game-en" dir="ltr" data-i18n="game.pulse.en">PULSE - Tap Tap Tap Reflex</span></h3>
+              </div>
+              <p data-i18n="game.pulse.desc">لعبة ردود فعل وسرعة استجابة سريعة: اعثر على الهدف الأزرق واضغطه قبل نفاد الوقت، وتجنّب الأهداف الحمراء المضللة — في جولات قصيرة من 10 إلى 60 ثانية.</p>
+              <div class="game-actions">
+                <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.smart.qrmenu" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17c0 .6.7 1 1.2.6l13-8.5c.5-.3.5-.9 0-1.2l-13-8.5C4.7 2.5 4 2.9 4 3.5Z" fill="currentColor"/></svg>
+                  Google Play
+                </a>
+                <a class="game-privacy" href="privacy/plus.html" data-i18n="privacy">سياسة الخصوصية</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="games-empty" id="gamesEmpty" hidden data-i18n="games.empty">لا توجد أعمال في هذا التصنيف حاليًا.</p>
+      </div>
+    </section>
+
+    <!-- عن الاستوديو -->
+    <section class="section studio" id="studio">
+      <div class="container">
+        <div class="section-head section-head-light reveal">
+          <h2 data-i18n="studio.title">من نحن؟</h2>
+          <p data-i18n-html="studio.lead">‏249X Games فريق تطوير ألعاب تابع لشركة <a href="https://smart.sd" target="_blank" rel="noopener">SmartTeam</a>. نحوّل الأفكار الصغيرة الممتعة إلى ألعاب خفيفة وسريعة تصل إلى الشاشات عبر المتاجر.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-card reveal">
+            <span class="studio-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>
+            </span>
+            <h3 data-i18n="studio.card1t">ألعاب جوال</h3>
+            <p data-i18n="studio.card1d">ألعاب أندرويد خفيفة وسريعة، مصممة لجلسات قصيرة ومتعة فورية في أي مكان.</p>
+          </div>
+          <div class="studio-card reveal">
+            <span class="studio-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4" stroke-linecap="round"/></svg>
+            </span>
+            <h3 data-i18n="studio.card2t">ألعاب كمبيوتر</h3>
+            <p><span data-i18n="studio.card2d">عناوين أكبر تُبنى للشاشات الكبيرة — وأولها مشروعنا القادم</span> <span class="latin" dir="ltr">Astro Blast</span>.</p>
+          </div>
+          <div class="studio-card reveal">
+            <span class="studio-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4" stroke-linecap="round"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.5.3-.7.7-.7 1.3H9.2c0-.6-.2-1-.7-1.3A6 6 0 0 1 12 3Z" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 data-i18n="studio.card3t">ألعاب ذهنية وألغاز</h3>
+            <p data-i18n="studio.card3d">تخصصنا الأول: ألعاب تدريب العقل والشطرنج والألغاز التي تليق بوقت اللاعب الذكي.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <footer>
-    <div class="container">
-      <div class="col-lg-12">
-        <p>Copyright © 2025 249xGames Project. All rights reserved. &nbsp;&nbsp; <a rel="nofollow" href="https://249xGames.github.io" target="_blank">Design: 249xGames</a></p>
+        <ol class="process reveal">
+          <li>
+            <strong class="latin" dir="ltr">01</strong>
+            <h3 data-i18n="process1t">الفكرة واللعب</h3>
+            <p data-i18n="process1d">نبدأ من لحظة لعب واحدة واضحة: هل هي ممتعة خلال أول ثلاثين ثانية؟</p>
+          </li>
+          <li>
+            <strong class="latin" dir="ltr">02</strong>
+            <h3 data-i18n="process2t">التصميم والتطوير</h3>
+            <p data-i18n="process2d">شكل بصري مميز، وتجربة لعب سلسة، وأداء خفيف يعمل على معظم الأجهزة.</p>
+          </li>
+          <li>
+            <strong class="latin" dir="ltr">03</strong>
+            <h3 data-i18n="process3t">النشر والدعم</h3>
+            <p data-i18n="process3d">ننشر على Google Play، ونستمع للاعبين، ونطوّر ألعابنا باستمرار.</p>
+          </li>
+        </ol>
       </div>
+    </section>
+
+    <!-- دعوة للتواصل -->
+    <section class="section contact-cta" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div>
+            <h2 data-i18n="cta.title">عندك فكرة لعبة؟</h2>
+            <p data-i18n-html="cta.desc">نحن دائمًا بصدد تطوير العنوان التالي. للدعم الفني لأي لعبة منشورة، راسلنا على <a class="cta-mail" href="mailto:info@smart.sd" dir="ltr">info@smart.sd</a> أو من صفحة التطبيق على Google Play — وللشراكات والأعمال، زر موقع SmartTeam.</p>
+          </div>
+          <a class="btn btn-dark btn-lg" href="https://smart.sd" target="_blank" rel="noopener">
+            <span data-i18n="cta.btn">زر SmartTeam</span>
+            <svg class="flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="249X Games">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/images/brand/logo-249x.svg" alt="" width="44" height="44">
+          </span>
+          <span class="brand-text">
+            <span class="brand-name latin" dir="ltr">249<span class="brand-x">X</span> Games</span>
+            <span class="brand-sub" data-i18n="brand.sub2">استوديو ألعاب SmartTeam</span>
+          </span>
+        </a>
+        <p data-i18n="footer.tagline">ألعاب جوال وكمبيوتر من تصميم 249X Games — ذهنية، شطرنج، وسرعة استجابة، وأكشن في طريقه إليكم.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Sections">
+        <h3 data-i18n="footer.sections">أقسام الموقع</h3>
+        <a href="#games" data-i18n="nav.games">ألعابنا</a>
+        <a href="#featured" data-i18n="nav.featured">قيد التطوير</a>
+        <a href="#studio" data-i18n="nav.studio">الاستوديو</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Google Play games">
+        <h3 data-i18n="footer.play">ألعابنا على Google Play</h3>
+        <a href="https://play.google.com/store/apps/details?id=sd.x249game.mathbrain" target="_blank" rel="noopener">MathBrain: Logic &amp; IQ Puzzles</a>
+        <a href="https://play.google.com/store/apps/details?id=sd.x249game.tic" target="_blank" rel="noopener">XO DASH - Glow XO Game</a>
+        <a href="https://play.google.com/store/apps/details?id=sd.smart.chesspuzzel" target="_blank" rel="noopener">Chess: Puzzles &amp; Tactics</a>
+        <a href="https://play.google.com/store/apps/details?id=com.detatech.chess" target="_blank" rel="noopener">Chess Master: Classic Board</a>
+        <a href="https://play.google.com/store/apps/details?id=com.smart.qrmenu" target="_blank" rel="noopener">PULSE - Tap Tap Tap Reflex</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <h3 data-i18n="footer.legal">قانوني</h3>
+        <a href="privacy/math.html" data-i18n="legal.math">خصوصية MathBrain</a>
+        <a href="privacy/xo-dash.html" data-i18n="legal.xo">خصوصية XO DASH</a>
+        <a href="privacy/chess.html" data-i18n="legal.chess">خصوصية Chess Master</a>
+        <a href="privacy/plus.html" data-i18n="legal.pulse">خصوصية PULSE</a>
+        <a href="terms/xo-dash.html" data-i18n="legal.terms">شروط XO DASH</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p><span data-i18n="footer.rights">©</span> <span id="year">2026</span> ‏249X Games — <span data-i18n="footer.rights2">جميع الحقوق محفوظة لشركة SmartTeam.</span></p>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-  <script src="assets/js/isotope.min.js"></script>
-  <script src="assets/js/owl-carousel.js"></script>
-  <script src="assets/js/counter.js"></script>
-  <script src="assets/js/custom.js"></script>
-
-  </body>
+  <script src="assets/js/studio.js" defer></script>
+</body>
 </html>
