@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Bazaar Stories — Account & Data Deletion (explanation page).
+  Deletion happens INSIDE THE APP only; this page merely describes
+  the in-app steps for Google Play's data-deletion disclosure.
+  Hosted via Firebase Hosting (firebase.json -> web/).
+  URL: put the deployed address into
+  data/cloud/firebase_config.json ("account_deletion_url") and into
+  Play Console -> App content -> Account deletion.
+-->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazaar Stories — Delete Your Account | حذف حسابك</title>
+<style>
+  :root {
+    --cream: #F5E7CC;
+    --cream-light: #FBF3DE;
+    --teal: #226B67;
+    --teal-dark: #175653;
+    --gold: #C9A227;
+    --ink: #2E2A20;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: var(--cream); color: var(--ink);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .card {
+    background: var(--cream-light); border: 2px solid var(--gold);
+    border-radius: 20px; padding: 28px 24px; margin-bottom: 20px;
+  }
+  h1 { color: var(--teal-dark); font-size: 1.7rem; margin: 0 0 8px; }
+  h2 { color: var(--teal); font-size: 1.25rem; margin: 22px 0 8px; }
+  p, li { font-size: 1rem; }
+  ol, ul { padding-inline-start: 22px; }
+  .lang-switch { text-align: end; margin-bottom: 16px; }
+  .lang-switch button {
+    font: inherit; cursor: pointer; border: 2px solid var(--teal);
+    background: transparent; color: var(--teal-dark);
+    border-radius: 999px; padding: 6px 18px; margin-inline-start: 8px;
+  }
+  .lang-switch button.active { background: var(--teal); color: #fff; }
+  .note { font-size: 0.92rem; opacity: 0.85; }
+  footer { text-align: center; font-size: 0.9rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang-switch">
+    <button id="btn-ar" type="button">العربية</button>
+    <button id="btn-en" class="active" type="button">English</button>
+  </div>
+
+  <div class="card">
+    <h1 data-i18n="title"></h1>
+    <p data-i18n="intro"></p>
+
+    <h2 data-i18n="steps_title"></h2>
+    <ol>
+      <li data-i18n="step1"></li>
+      <li data-i18n="step2"></li>
+      <li data-i18n="step3"></li>
+      <li data-i18n="step4"></li>
+      <li data-i18n="step5"></li>
+    </ol>
+    <p class="note" data-i18n="steps_note"></p>
+
+    <h2 data-i18n="deleted_title"></h2>
+    <ul>
+      <li data-i18n="deleted_1"></li>
+      <li data-i18n="deleted_2"></li>
+      <li data-i18n="deleted_3"></li>
+      <li data-i18n="deleted_4"></li>
+    </ul>
+
+    <h2 data-i18n="retained_title"></h2>
+    <p data-i18n="retained_body"></p>
+
+    <h2 data-i18n="purchases_title"></h2>
+    <p data-i18n="purchases_body"></p>
+  </div>
+
+  <footer data-i18n="footer"></footer>
+</div>
+
+<script>
+  var STRINGS = {
+    ar: {
+      title: "حذف حساب Bazaar Stories وبياناتك",
+      intro: "يتم حذف الحساب والبيانات من داخل تطبيق Bazaar Stories فقط. توجد أيضًا صفحة الويب هذه لشرح العملية، لكن لا يُقبل طلب الحذف هنا — اتبع خطوات التطبيق التالية وهو فوري:",
+      steps_title: "خطوات الحذف من داخل التطبيق",
+      step1: "افتح اللعبة واذهب إلى صفحة «الملف الشخصي» من الزر أعلى الشاشة الرئيسية.",
+      step2: "سجّل الدخول إن لم تكن مسجّلًا (حسابات البريد/كلمة المرور تطلب كلمة المرور مرة أخرى للتأكيد).",
+      step3: "مرّر لأسفل إلى قسم «الحساب» واضغط «حذف الحساب».",
+      step4: "اختر ما إذا كنت تريد حذف التقدم المحفوظ على هذا الجهاز أيضًا، ثم أكّد الحذف النهائي.",
+      step5: "سيُحذف حسابك ونسختك السحابية فورًا وستعود إلى اللعب دون حساب إن بقي تقدم محلي.",
+      steps_note: "الحذف فوري ولا يمكن التراجع عنه؛ بعد الحذف لا يمكن استعادة التقدم السحابي.",
+      deleted_title: "ما الذي يُحذف؟",
+      deleted_1: "حساب تسجيل الدخول (البريد/كلمة المرور أو ربط Google المرتبط بنا).",
+      deleted_2: "نسختك السحابية من تقدم اللعبة وجميع بيانات المزامنة.",
+      deleted_3: "رموز الإشعارات الفورية المرتبطة بجهازك.",
+      deleted_4: "إشعارات صندوق الوارد داخل اللعبة المرتبطة بحسابك.",
+      retained_title: "ما الذي قد يُحتفظ به؟",
+      retained_body: "قد نحتفظ بكمية محدودة من السجلات التقنية والأمنية (مثل سجلات منع الاحتيال أو متطلبات قانونية) لفترات محدودة ومشفرة، دون استخدامها في التسويق. سجلات مشتريات Google Play نفسها تُدار من Google ولا تُحذف بحذف حساب اللعبة.",
+      purchases_title: "المشتريات والاشتراكات",
+      purchases_body: "حذف حساب اللعبة لا يلغي أي اشتراك أو مشتريات مسجلة في حساب Google Play الخاص بك؛ تُدار تلك من تطبيق Play > الاشتراكات. عناصر اللعبة المشتراة داخل الحساب المحذوف لن تُستعاد.",
+      footer: "Bazaar Stories — شرح حذف الحساب والبيانات من داخل التطبيق · آخر تحديث: 20 ديسمبر 2026"
+    },
+    en: {
+      title: "Delete Your Bazaar Stories Account & Data",
+      intro: "Deletion is performed inside the Bazaar Stories app only. This web page explains the process for transparency, but deletion requests are not accepted here — follow the in-app steps below; deletion is immediate:",
+      steps_title: "Steps to delete from inside the app",
+      step1: "Open the game and go to the Profile page using the button at the top of the main screen.",
+      step2: "Sign in if needed (email/password accounts confirm with their password).",
+      step3: "Scroll to the Account section and tap \"Delete Account\".",
+      step4: "Choose whether to also erase progress stored on this device, then confirm the permanent deletion.",
+      step5: "Your account and cloud save are deleted immediately; if local progress was kept you return to guest play.",
+      steps_note: "Deletion is immediate and irreversible; cloud progress cannot be restored afterwards.",
+      deleted_title: "What gets deleted?",
+      deleted_1: "Your sign-in account (email/password or the Google link held by us).",
+      deleted_2: "Your cloud game save and all sync data.",
+      deleted_3: "Push notification tokens linked to your device.",
+      deleted_4: "In-game inbox notifications linked to your account.",
+      retained_title: "What may be retained?",
+      retained_body: "A limited amount of technical/security records (such as fraud-prevention logs or legal requirements) may be kept encrypted for limited periods and never used for marketing. Google Play purchase records themselves are managed by Google and are not removed by deleting your game account.",
+      purchases_title: "Purchases & subscriptions",
+      purchases_body: "Deleting your game account does not cancel any subscription or purchases held in your Google Play account; those are managed in Play > Subscriptions. Items bought inside the deleted account cannot be restored.",
+      footer: "Bazaar Stories — In-app account & data deletion explanation · Last updated: December 20, 2026"
+    }
+  };
+
+  function applyLang(next) {
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (STRINGS[next][key]) el.textContent = STRINGS[next][key];
+    });
+    document.getElementById("btn-ar").classList.toggle("active", next === "ar");
+    document.getElementById("btn-en").classList.toggle("active", next === "en");
+  }
+  document.getElementById("btn-ar").addEventListener("click", function () { applyLang("ar"); });
+  document.getElementById("btn-en").addEventListener("click", function () { applyLang("en"); });
+  // Default language: Arabic only when the browser language is Arabic;
+  // English in every other case (including when detection fails).
+  var detected = "";
+  try { detected = (navigator.language || "").toLowerCase(); } catch (e) { detected = ""; }
+  applyLang(detected.indexOf("ar") === 0 ? "ar" : "en");
+</script>
+</body>
+</html>
