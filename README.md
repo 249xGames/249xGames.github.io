@@ -1,6 +1,9 @@
 # our Games:
 
- - XoDASH:
+ - Bazaar Stories:
+[![Downloads](https://PlayBadges.pavi2410.me/badge/downloads?id=sd.smart.bazaarstories)](https://play.google.com/store/apps/details?id=sd.smart.bazaarstories)
+
+- XoDASH:
 [![Downloads](https://PlayBadges.pavi2410.me/badge/downloads?id=sd.x249game.tic)](https://play.google.com/store/apps/details?id=sd.x249game.tic)
 
 - MathBrain:
