@@ -71,6 +71,7 @@
       "game.colorpour.title": "Color Pour: سكب وفرز الألوان",
       "game.colorpour.en": "Color Pour: Water Sort Puzzle",
       "game.colorpour.desc": "لعبة فرز ماء مريحة: اسكب الطبقات الملوّنة بين أنابيب زجاجية ورتّب كل لون في مكانه المثالي، وانتبه لحد الفيض مرة واحدة في المرحلة، وأكمل 18 مرحلة عبر 6 فصول لتبني مجسّماتك قطعة قطعة — كوب وصاروخ وزهرة وقطة وتاج وكعكة.",
+      "colorpour.watch": "شاهد الفيديو",
       "privacy": "سياسة الخصوصية",
       "studio.title": "من نحن؟",
       "studio.lead": "‏249X Games فريق تطوير ألعاب تابع لشركة <a href=\"https://smart.sd\" target=\"_blank\" rel=\"noopener\">SmartTeam</a>. نحوّل الأفكار الصغيرة الممتعة إلى ألعاب خفيفة وسريعة تصل إلى الشاشات عبر المتاجر.",
@@ -176,6 +177,7 @@
       "game.colorpour.title": "Color Pour: Water Sort Puzzle",
       "game.colorpour.en": "",
       "game.colorpour.desc": "A cozy water-sort puzzle: pour layered colors between glass tubes and sort every color into its perfect home, mind the one-unit overflow per level, and clear 18 levels across 6 chapters to grow your sculpts piece by piece — mug, rocket, flower, cat, crown and cake.",
+      "colorpour.watch": "Watch the video",
       "privacy": "Privacy Policy",
       "studio.title": "Who We Are",
       "studio.lead": "249X Games is the game team at <a href=\"https://smart.sd\" target=\"_blank\" rel=\"noopener\">SmartTeam</a>. We turn small, fun ideas into light, fast games that reach screens through the stores.",
@@ -336,13 +338,14 @@
   });
 
   /* ============ مشغل الفيديو عند الطلب ============ */
-  var facade = document.getElementById("videoFacade");
-  if (facade) {
+  document.querySelectorAll(".video-facade").forEach(function (facade) {
     var loadVideo = function () {
       if (facade.querySelector("iframe")) return;
+      var videoId = facade.getAttribute("data-video-id");
+      if (!videoId) return;
       var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube.com/embed/46oMwMhx75Y?autoplay=1&rel=0";
-      iframe.title = "Astro Blast: Neon Shooter — gameplay";
+      iframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0";
+      iframe.title = facade.getAttribute("aria-label") || "Gameplay video";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       iframe.allowFullscreen = true;
       facade.innerHTML = "";
@@ -350,11 +353,12 @@
       facade.removeAttribute("role");
       facade.removeAttribute("tabindex");
       facade.removeAttribute("aria-label");
+      facade.removeAttribute("data-video-id");
       facade.style.cursor = "default";
     };
     facade.addEventListener("click", loadVideo);
     facade.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); loadVideo(); }
     });
-  }
+  });
 })();
