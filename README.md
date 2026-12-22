@@ -1,5 +1,8 @@
 # our Games:
 
+ - Color Pour:
+[![Downloads](https://PlayBadges.pavi2410.me/badge/downloads?id=sd.smart.colorpour)](https://play.google.com/store/apps/details?id=sd.smart.colorpour)
+
  - Bazaar Stories:
 [![Downloads](https://PlayBadges.pavi2410.me/badge/downloads?id=sd.smart.bazaarstories)](https://play.google.com/store/apps/details?id=sd.smart.bazaarstories)
 
